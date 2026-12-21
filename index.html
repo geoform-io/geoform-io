@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>geoform: GeoServer configuration as code</title>
+<meta name="description" content="Open source Terraform provider and CLI for GeoServer. Declare workspaces, stores, layers, styles and security, preview the diff and apply it.">
+<link rel="canonical" href="https://geoform-io.github.io/">
+<link rel="alternate" hreflang="en" href="https://geoform-io.github.io/">
+<link rel="alternate" hreflang="es" href="https://geoform-io.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://geoform-io.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="geoform">
+<meta property="og:title" content="GeoServer configuration as code">
+<meta property="og:description" content="A Terraform provider and a CLI for GeoServer.">
+<meta property="og:url" content="https://geoform-io.github.io/">
+<meta property="og:image" content="https://geoform-io.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E2A3B">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/geoform-icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band hero"><div class="in">
+<nav aria-label="Main">
+<a class="logo" href="./"><img src="assets/logotipo.svg" alt="geoform"></a>
+<a class="sec" href="#resources">Resources</a>
+<a class="sec" href="#start">Get started</a>
+<a href="https://github.com/geoform-io/terraform-provider-geoserver">GitHub</a>
+<a href="es/" hreflang="es" lang="es">Español</a>
+</nav>
+<div class="first">
+<div>
+<h1>GeoServer configuration as code</h1>
+<p>Declare workspaces, stores, layers, styles and permissions in files you can review. geoform shows what would change on the server, then applies it, from Terraform or from its own CLI.</p>
+<div class="act"><a href="#start">Get started</a><a href="https://github.com/geoform-io/terraform-provider-geoserver">View on GitHub</a></div>
+<p class="status">Open source, Apache 2.0. In early development.</p>
+</div>
+<svg class="stack" viewBox="50 20 600 570" role="img" aria-label="Three map layers stacked in drawing order: regions, roads and cities, each one a layer declared in the configuration">
+<polygon points="300,319 545,441 300,564 55,441" fill="#061620" opacity=".28"/>
+<g opacity="1"><polygon points="55,407 300,530 300,542 55,419" fill="#9fb4be"/><polygon points="545,407 300,530 300,542 545,419" fill="#c3d1d8"/><polygon points="300,285 545,407 300,530 55,407" fill="#EEF2F4"/></g>
+<polygon points="300,298 395,345 358,379 271,379 219,338" fill="#3B8A99"/>
+<polygon points="404,350 519,407 445,444 365,418 365,384" fill="#8fc0c9"/>
+<polygon points="211,343 264,384 242,422 155,444 81,407" fill="#b7d6db"/>
+<polygon points="277,384 355,386 355,422 437,448 300,517 165,449 252,427" fill="#62a5b1"/>
+<g opacity="1"><polygon points="55,282 300,405 300,417 55,294" fill="#0c3a48"/><polygon points="545,282 300,405 300,417 545,294" fill="#114a5a"/><polygon points="300,160 545,282 300,405 55,282" fill="#16586a"/></g>
+<path d="M170,239 C228,261 300,239 336,272 S365,315 466,308" fill="none" stroke="#1FC2A3" stroke-width="7" stroke-linecap="round"/>
+<path d="M336,272 C300,297 235,293 192,336" fill="none" stroke="#1FC2A3" stroke-width="5" stroke-linecap="round"/>
+<path d="M336,192 C307,214 307,228 296,254" fill="none" stroke="#1FC2A3" stroke-width="4" stroke-linecap="round"/>
+<path d="M375,303 C350,329 350,351 358,362" fill="none" stroke="#1FC2A3" stroke-width="4" stroke-linecap="round"/>
+<g opacity="1"><polygon points="55,157 300,280 300,292 55,169" fill="#143a4f"/><polygon points="545,157 300,280 300,292 545,169" fill="#1b4560"/><polygon points="300,35 545,157 300,280 55,157" fill="#24506a"/></g>
+<ellipse cx="336" cy="150" rx="19" ry="10" fill="#0b2433" opacity=".6"/><ellipse cx="336" cy="147" rx="19" ry="10" fill="#F4A940"/>
+<ellipse cx="239" cy="133" rx="11" ry="6" fill="#0b2433" opacity=".6"/><ellipse cx="239" cy="130" rx="11" ry="6" fill="#F4A940"/>
+<ellipse cx="415" cy="186" rx="12" ry="7" fill="#0b2433" opacity=".6"/><ellipse cx="415" cy="183" rx="12" ry="7" fill="#F4A940"/>
+<ellipse cx="235" cy="186" rx="11" ry="6" fill="#0b2433" opacity=".6"/><ellipse cx="235" cy="183" rx="11" ry="6" fill="#F4A940"/>
+<ellipse cx="314" cy="88" rx="9" ry="5" fill="#0b2433" opacity=".6"/><ellipse cx="314" cy="85" rx="9" ry="5" fill="#F4A940"/>
+<ellipse cx="340" cy="227" rx="9" ry="5" fill="#0b2433" opacity=".6"/><ellipse cx="340" cy="224" rx="9" ry="5" fill="#F4A940"/>
+<ellipse cx="253" cy="231" rx="8" ry="4" fill="#0b2433" opacity=".6"/><ellipse cx="253" cy="228" rx="8" ry="4" fill="#F4A940"/>
+<ellipse cx="430" cy="139" rx="8" ry="4" fill="#0b2433" opacity=".6"/><ellipse cx="430" cy="136" rx="8" ry="4" fill="#F4A940"/>
+<text x="560" y="164">cities</text>
+<text x="560" y="289">roads</text>
+<text x="560" y="414">regions</text>
+</svg>
+</div>
+</div></header>
+<main id="main">
+<section class="band"><div class="in">
+<h2>Adopt the GeoServer you already have</h2>
+<p>You don't need to start from scratch. geoform reads a running server, writes the file that describes it and, from then on, tells you when someone changes something by hand.</p>
+<div class="steps">
+<div class="step"><div><h3>Import what is there</h3><p><code>import</code> only reads. Passwords are never copied: each PostGIS store asks for an environment variable instead. The first plan should come back empty.</p></div><pre tabindex="0"><code><span class="p">$ geoform import --output geoform.yaml --workspace demo</span>
+Importado: 1 workspace(s), 1 datastore(s), 1 capa(s) -&gt; geoform.yaml
+<span class="p">$ geoform plan</span>
+Sin cambios: GeoServer ya coincide con la configuración.</code></pre></div>
+<div class="step"><div><h3>See manual changes</h3><p>Someone edits a layer title in the admin console. <code>plan</code> names the layer and the field, and exits with code 2, so a CI job can catch it.</p></div><pre tabindex="0"><code><span class="p">$ geoform plan</span>
+<span class="w">~ layer demo/pg/cities</span>
+      title: "Cambiado a mano" -&gt; "Ciudades"
+
+Plan: 0 a crear, 1 a modificar, 0 a borrar.</code></pre></div>
+<div class="step"><div><h3>Put it back</h3><p><code>apply</code> changes only what differs. If it fails halfway, fix the cause and run it again: the plan is always computed from the real server.</p></div><pre tabindex="0"><code><span class="p">$ geoform apply --auto-approve</span>
+<span class="w">~ layer demo/pg/cities: hecho</span>
+
+Apply completado: 1 cambio(s).</code></pre></div>
+</div>
+<p class="note">Real output from the project's demo, which you can run with <code>make demo</code> (needs Docker, Go and curl). CLI messages are currently in Spanish.</p>
+</div></section>
+
+<section class="band teal"><div class="in">
+<h2>Use Terraform, or a single YAML file</h2>
+<div class="two">
+<div><h3>Terraform provider</h3><p>For teams that already run Terraform. GeoServer gets state, plans and imports alongside the rest of the infrastructure.</p><pre tabindex="0"><code><span class="k">resource</span> <span class="s">"geoserver_workspace"</span> <span class="s">"demo"</span> {
+  <span class="k">name</span> = <span class="s">"demo"</span>
+}
+
+<span class="k">resource</span> <span class="s">"geoserver_postgis_datastore"</span> <span class="s">"pg"</span> {
+  <span class="k">workspace</span> = geoserver_workspace.demo.name
+  <span class="k">name</span>      = <span class="s">"pg"</span>
+  <span class="k">host</span>      = <span class="s">"db"</span>
+  <span class="k">database</span>  = <span class="s">"geoform"</span>
+  <span class="k">schema</span>    = <span class="s">"geodata"</span>
+  <span class="k">user</span>      = <span class="s">"geouser"</span>
+  <span class="k">password</span>  = var.pg_password
+}
+
+<span class="k">resource</span> <span class="s">"geoserver_featuretype"</span> <span class="s">"cities"</span> {
+  <span class="k">workspace</span> = geoserver_workspace.demo.name
+  <span class="k">datastore</span> = geoserver_postgis_datastore.pg.name
+  <span class="k">name</span>      = <span class="s">"cities"</span>
+  <span class="k">title</span>     = <span class="s">"Cities"</span>
+  <span class="k">srs</span>       = <span class="s">"EPSG:4326"</span>
+}</code></pre></div>
+<div><h3><code>geoform</code> CLI</h3><p>For everyone else. One binary and one file, with no state to store: it compares the YAML with the live server.</p><pre tabindex="0"><code><span class="k">workspaces</span>:
+  - <span class="k">name</span>: demo
+    <span class="k">datastores</span>:
+      - <span class="k">name</span>: pg
+        <span class="k">host</span>: db
+        <span class="k">port</span>: 5432
+        <span class="k">database</span>: geoform
+        <span class="k">schema</span>: geodata
+        <span class="k">user</span>: geouser
+        <span class="c"># the variable's name, never the password</span>
+        <span class="k">password_env</span>: PG_PASSWORD
+        <span class="k">layers</span>:
+          - <span class="k">name</span>: cities
+            <span class="k">title</span>: Cities
+            <span class="k">srs</span>: EPSG:4326
+    <span class="k">layergroups</span>:
+      - <span class="k">name</span>: base
+        <span class="k">title</span>: Base map
+        <span class="k">layers</span>: [cities]</code></pre></div>
+</div>
+</div></section>
+
+<section class="band" id="resources"><div class="in">
+<h2>24 resources, from the workspace to the tile cache</h2>
+<p>Terraform covers all of them. The CLI covers the everyday core. Each name links to its reference.</p>
+<table class="res"><thead><tr><th scope="col">Area</th><th scope="col">Terraform and CLI</th><th scope="col">Terraform only</th></tr></thead><tbody>
+<tr><th scope="row">Workspaces and vector data</th><td data-l="Terraform and CLI"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/workspace.md"><code>workspace</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/postgis_datastore.md"><code>postgis_datastore</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/geopackage_datastore.md"><code>geopackage_datastore</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/shapefile_datastore.md"><code>shapefile_datastore</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/featuretype.md"><code>featuretype</code></a></td><td data-l="Terraform only"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/sql_view.md"><code>sql_view</code></a></td></tr>
+<tr><th scope="row">Raster data</th><td data-l="Terraform and CLI"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/geotiff_coveragestore.md"><code>geotiff_coveragestore</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/coverage.md"><code>coverage</code></a></td><td data-l="Terraform only"></td></tr>
+<tr><th scope="row">Remote WMS</th><td data-l="Terraform and CLI"></td><td data-l="Terraform only"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/wms_store.md"><code>wms_store</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/wms_layer.md"><code>wms_layer</code></a></td></tr>
+<tr><th scope="row">Styles and layer groups</th><td data-l="Terraform and CLI"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/style.md"><code>style</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/layer_group.md"><code>layer_group</code></a></td><td data-l="Terraform only"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/style_asset.md"><code>style_asset</code></a></td></tr>
+<tr><th scope="row">Services and tile cache</th><td data-l="Terraform and CLI"></td><td data-l="Terraform only"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/wms_settings.md"><code>wms_settings</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/wfs_settings.md"><code>wfs_settings</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/wcs_settings.md"><code>wcs_settings</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/gwc_layer.md"><code>gwc_layer</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/gwc_gridset.md"><code>gwc_gridset</code></a></td></tr>
+<tr><th scope="row">Security</th><td data-l="Terraform and CLI"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/security_role.md"><code>security_role</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/security_user.md"><code>security_user</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/security_layer_rule.md"><code>security_layer_rule</code></a></td><td data-l="Terraform only"><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/security_group.md"><code>security_group</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/security_service_rule.md"><code>security_service_rule</code></a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/docs/resources/security_catalog_mode.md"><code>security_catalog_mode</code></a></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band lint"><div class="in">
+<h2>Catch broken styles before you upload them</h2>
+<p><code>geoform lint-sld</code> checks SLD files offline and points to the file, the line and the likely fix. It can annotate pull requests with <code>--format github</code>, and the Terraform provider runs the same checks on <code>geoserver_style</code>.</p>
+<pre tabindex="0"><code><span class="p">$ geoform lint-sld roads.sld</span>
+<span class="w">roads.sld:10: error: color "#3B8A9" no válido en "stroke": usa #RRGGBB (o #RGB)</span>
+<span class="w">roads.sld:11: error: parámetro "stroke-widht" no válido en &lt;Stroke&gt; (¿quisiste decir "stroke-width"?)</span>
+1 fichero(s), 2 error(es), 0 aviso(s)</code></pre>
+<div class="facts">
+<div><h3>Secrets stay out of files</h3><p>The YAML holds only the name of an environment variable. In Terraform, passwords are sensitive attributes, hidden in plans, though Terraform still keeps them in its state.</p></div>
+<div><h3>Deleting is opt-in</h3><p>The CLI deletes nothing unless you pass <code>--prune</code>. Even then it stays within the workspaces in your file, and never deletes a workspace.</p></div>
+<div><h3>Tested on real servers</h3><p>CI runs the acceptance tests against GeoServer 2.28.5, 2.25.4 and 2.24.4.</p></div>
+</div>
+</div></section>
+
+<section class="band start" id="start"><div class="in">
+<h2>Get started</h2>
+<p>The first version, 0.1.0, is on its way to the Terraform Registry. Until it is there, build geoform from source.</p>
+<div class="two">
+<div><h3>Build from source</h3><p>Needs Go. To use the local provider, add the <a href="https://github.com/geoform-io/terraform-provider-geoserver#development">development override</a> to your Terraform configuration.</p><pre tabindex="0"><code>git clone https://github.com/geoform-io/terraform-provider-geoserver
+cd terraform-provider-geoserver
+make build-cli   <span class="c"># the geoform CLI</span>
+make install     <span class="c"># the Terraform provider</span></code></pre></div>
+<div><h3>Declare the provider</h3><p>This is the address it will have in the Registry. Connection details can come from the environment.</p><pre tabindex="0"><code><span class="k">terraform</span> {
+  <span class="k">required_providers</span> {
+    <span class="k">geoserver</span> = {
+      <span class="k">source</span> = <span class="s">"geoform-io/geoserver"</span>
+    }
+  }
+}
+
+<span class="c"># Credentials: GEOSERVER_URL, GEOSERVER_USERNAME</span>
+<span class="c"># and GEOSERVER_PASSWORD</span>
+<span class="k">provider</span> <span class="s">"geoserver"</span> {}</code></pre></div>
+</div>
+<div class="act"><a href="https://github.com/geoform-io/terraform-provider-geoserver#readme">Read the documentation</a><a href="https://github.com/geoform-io/terraform-provider-geoserver/tree/main/examples">Browse the examples</a></div>
+</div></section>
+</main>
+<footer><div class="in">
+<a href="https://github.com/geoform-io/terraform-provider-geoserver">GitHub</a><a href="https://github.com/geoform-io/terraform-provider-geoserver/issues">Report an issue</a><a href="https://github.com/geoform-io/terraform-provider-geoserver/blob/main/LICENSE">Apache 2.0 license</a>
+<p>geoform is an independent project. It is not affiliated with or endorsed by GeoServer, OSGeo or HashiCorp. Terraform is a trademark of HashiCorp.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg class="stack" viewBox="50 20 600 570" role="img" aria-label="[[Three map layers stacked in drawing order: regions, roads and cities, each one a layer declared in the configuration||Tres capas de mapa apiladas en orden de dibujo: regiones, carreteras y ciudades, cada una declarada en la configuración]]">
+<polygon points="300,319 545,441 300,564 55,441" fill="#061620" opacity=".28"/>
+<g opacity="1"><polygon points="55,407 300,530 300,542 55,419" fill="#9fb4be"/><polygon points="545,407 300,530 300,542 545,419" fill="#c3d1d8"/><polygon points="300,285 545,407 300,530 55,407" fill="#EEF2F4"/></g>
+<polygon points="300,298 395,345 358,379 271,379 219,338" fill="#3B8A99"/>
+<polygon points="404,350 519,407 445,444 365,418 365,384" fill="#8fc0c9"/>
+<polygon points="211,343 264,384 242,422 155,444 81,407" fill="#b7d6db"/>
+<polygon points="277,384 355,386 355,422 437,448 300,517 165,449 252,427" fill="#62a5b1"/>
+<g opacity="1"><polygon points="55,282 300,405 300,417 55,294" fill="#0c3a48"/><polygon points="545,282 300,405 300,417 545,294" fill="#114a5a"/><polygon points="300,160 545,282 300,405 55,282" fill="#16586a"/></g>
+<path d="M170,239 C228,261 300,239 336,272 S365,315 466,308" fill="none" stroke="#1FC2A3" stroke-width="7" stroke-linecap="round"/>
+<path d="M336,272 C300,297 235,293 192,336" fill="none" stroke="#1FC2A3" stroke-width="5" stroke-linecap="round"/>
+<path d="M336,192 C307,214 307,228 296,254" fill="none" stroke="#1FC2A3" stroke-width="4" stroke-linecap="round"/>
+<path d="M375,303 C350,329 350,351 358,362" fill="none" stroke="#1FC2A3" stroke-width="4" stroke-linecap="round"/>
+<g opacity="1"><polygon points="55,157 300,280 300,292 55,169" fill="#143a4f"/><polygon points="545,157 300,280 300,292 545,169" fill="#1b4560"/><polygon points="300,35 545,157 300,280 55,157" fill="#24506a"/></g>
+<ellipse cx="336" cy="150" rx="19" ry="10" fill="#0b2433" opacity=".6"/><ellipse cx="336" cy="147" rx="19" ry="10" fill="#F4A940"/>
+<ellipse cx="239" cy="133" rx="11" ry="6" fill="#0b2433" opacity=".6"/><ellipse cx="239" cy="130" rx="11" ry="6" fill="#F4A940"/>
+<ellipse cx="415" cy="186" rx="12" ry="7" fill="#0b2433" opacity=".6"/><ellipse cx="415" cy="183" rx="12" ry="7" fill="#F4A940"/>
+<ellipse cx="235" cy="186" rx="11" ry="6" fill="#0b2433" opacity=".6"/><ellipse cx="235" cy="183" rx="11" ry="6" fill="#F4A940"/>
+<ellipse cx="314" cy="88" rx="9" ry="5" fill="#0b2433" opacity=".6"/><ellipse cx="314" cy="85" rx="9" ry="5" fill="#F4A940"/>
+<ellipse cx="340" cy="227" rx="9" ry="5" fill="#0b2433" opacity=".6"/><ellipse cx="340" cy="224" rx="9" ry="5" fill="#F4A940"/>
+<ellipse cx="253" cy="231" rx="8" ry="4" fill="#0b2433" opacity=".6"/><ellipse cx="253" cy="228" rx="8" ry="4" fill="#F4A940"/>
+<ellipse cx="430" cy="139" rx="8" ry="4" fill="#0b2433" opacity=".6"/><ellipse cx="430" cy="136" rx="8" ry="4" fill="#F4A940"/>
+<text x="560" y="164">cities</text>
+<text x="560" y="289">roads</text>
+<text x="560" y="414">regions</text>
+</svg>

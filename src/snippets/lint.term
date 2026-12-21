@@ -1,0 +1,4 @@
+$ geoform lint-sld roads.sld
+roads.sld:10: error: color "#3B8A9" no válido en "stroke": usa #RRGGBB (o #RGB)
+roads.sld:11: error: parámetro "stroke-widht" no válido en <Stroke> (¿quisiste decir "stroke-width"?)
+1 fichero(s), 2 error(es), 0 aviso(s)

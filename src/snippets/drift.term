@@ -1,0 +1,5 @@
+$ geoform plan
+~ layer demo/pg/cities
+      title: "Cambiado a mano" -> "Ciudades"
+
+Plan: 0 a crear, 1 a modificar, 0 a borrar.

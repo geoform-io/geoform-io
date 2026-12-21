@@ -1,0 +1,4 @@
+$ geoform import --output geoform.yaml --workspace demo
+Importado: 1 workspace(s), 1 datastore(s), 1 capa(s) -> geoform.yaml
+$ geoform plan
+Sin cambios: GeoServer ya coincide con la configuración.

@@ -1,0 +1,19 @@
+workspaces:
+  - name: demo
+    datastores:
+      - name: pg
+        host: db
+        port: 5432
+        database: geoform
+        schema: geodata
+        user: geouser
+        # the variable's name, never the password
+        password_env: PG_PASSWORD
+        layers:
+          - name: cities
+            title: Cities
+            srs: EPSG:4326
+    layergroups:
+      - name: base
+        title: Base map
+        layers: [cities]

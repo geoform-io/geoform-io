@@ -1,0 +1,4 @@
+$ geoform apply --auto-approve
+~ layer demo/pg/cities: hecho
+
+Apply completado: 1 cambio(s).

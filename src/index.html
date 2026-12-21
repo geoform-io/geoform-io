@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="[[en||es]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[[geoform: GeoServer configuration as code||geoform: la configuración de GeoServer como código]]</title>
+<meta name="description" content="[[Open source Terraform provider and CLI for GeoServer. Declare workspaces, stores, layers, styles and security, preview the diff and apply it.||Provider de Terraform y CLI de código abierto para GeoServer. Declara workspaces, almacenes, capas, estilos y seguridad, revisa el plan y aplícalo.]]">
+<link rel="canonical" href="https://geoform-io.github.io/[[||es/]]">
+<link rel="alternate" hreflang="en" href="https://geoform-io.github.io/">
+<link rel="alternate" hreflang="es" href="https://geoform-io.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://geoform-io.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="geoform">
+<meta property="og:title" content="[[GeoServer configuration as code||La configuración de GeoServer como código]]">
+<meta property="og:description" content="[[A Terraform provider and a CLI for GeoServer.||Un provider de Terraform y una CLI para GeoServer.]]">
+<meta property="og:url" content="https://geoform-io.github.io/[[||es/]]">
+<meta property="og:image" content="https://geoform-io.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E2A3B">
+<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/geoform-icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
+<link rel="preload" href="{root}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">[[Skip to content||Ir al contenido]]</a>
+<header class="band hero"><div class="in">
+<nav aria-label="[[Main||Principal]]">
+<a class="logo" href="./"><img src="{root}assets/logotipo.svg" alt="geoform"></a>
+<a class="sec" href="#resources">[[Resources||Recursos]]</a>
+<a class="sec" href="#start">[[Get started||Empezar]]</a>
+<a href="{repo}">GitHub</a>
+<a href="[[es/||../]]" hreflang="[[es||en]]" lang="[[es||en]]">[[Español||English]]</a>
+</nav>
+<div class="first">
+<div>
+<h1>[[GeoServer configuration as code||La configuración de GeoServer, como código]]</h1>
+<p>[[Declare workspaces, stores, layers, styles and permissions in files you can review. geoform shows what would change on the server, then applies it, from Terraform or from its own CLI.||Declara workspaces, almacenes, capas, estilos y permisos en ficheros que se pueden revisar. geoform te enseña qué cambiaría en el servidor y después lo aplica, desde Terraform o desde su propia CLI.]]</p>
+<div class="act"><a href="#start">[[Get started||Empezar]]</a><a href="{repo}">[[View on GitHub||Ver en GitHub]]</a></div>
+<p class="status">[[Open source, Apache 2.0. In early development.||Código abierto, Apache 2.0. En desarrollo inicial.]]</p>
+</div>
+{stack}
+</div>
+</div></header>
+<main id="main">
+<section class="band"><div class="in">
+<h2>[[Adopt the GeoServer you already have||Adopta el GeoServer que ya tienes]]</h2>
+<p>[[You don't need to start from scratch. geoform reads a running server, writes the file that describes it and, from then on, tells you when someone changes something by hand.||No hace falta empezar de cero. geoform lee un servidor en marcha, escribe el fichero que lo describe y, a partir de ahí, te avisa cuando alguien cambia algo a mano.]]</p>
+<div class="steps">
+<div class="step"><div><h3>[[Import what is there||Importa lo que hay]]</h3><p>[[<code>import</code> only reads. Passwords are never copied: each PostGIS store asks for an environment variable instead. The first plan should come back empty.||<code>import</code> solo lee. Nunca copia contraseñas: cada almacén PostGIS pide en su lugar una variable de entorno. El primer plan debería salir vacío.]]</p></div>{import.term}</div>
+<div class="step"><div><h3>[[See manual changes||Detecta los cambios a mano]]</h3><p>[[Someone edits a layer title in the admin console. <code>plan</code> names the layer and the field, and exits with code 2, so a CI job can catch it.||Alguien edita el título de una capa en la consola de administración. <code>plan</code> señala la capa y el campo, y sale con código 2 para que un job de CI lo detecte.]]</p></div>{drift.term}</div>
+<div class="step"><div><h3>[[Put it back||Devuélvelo a su sitio]]</h3><p>[[<code>apply</code> changes only what differs. If it fails halfway, fix the cause and run it again: the plan is always computed from the real server.||<code>apply</code> cambia solo lo que difiere. Si falla a mitad, corrige la causa y vuelve a ejecutarlo: el plan se calcula siempre desde el servidor real.]]</p></div>{apply.term}</div>
+</div>
+<p class="note">[[Real output from the project's demo, which you can run with <code>make demo</code> (needs Docker, Go and curl). CLI messages are currently in Spanish.||Salida real de la demo del proyecto, que puedes ejecutar con <code>make demo</code> (necesita Docker, Go y curl).]]</p>
+</div></section>
+
+<section class="band teal"><div class="in">
+<h2>[[Use Terraform, or a single YAML file||Con Terraform o con un solo YAML]]</h2>
+<div class="two">
+<div><h3>[[Terraform provider||Provider de Terraform]]</h3><p>[[For teams that already run Terraform. GeoServer gets state, plans and imports alongside the rest of the infrastructure.||Para equipos que ya usan Terraform. GeoServer tiene estado, planes e importaciones junto al resto de la infraestructura.]]</p>{main.tf}</div>
+<div><h3>[[<code>geoform</code> CLI||CLI <code>geoform</code>]]</h3><p>[[For everyone else. One binary and one file, with no state to store: it compares the YAML with the live server.||Para todos los demás. Un binario y un fichero, sin estado que guardar: compara el YAML con el servidor en vivo.]]</p>{geoform.yaml}</div>
+</div>
+</div></section>
+
+<section class="band" id="resources"><div class="in">
+<h2>[[24 resources, from the workspace to the tile cache||24 recursos, del workspace a la caché de teselas]]</h2>
+<p>[[Terraform covers all of them. The CLI covers the everyday core. Each name links to its reference.||Terraform los cubre todos. La CLI cubre el núcleo de uso diario. Cada nombre enlaza a su referencia.]]</p>
+{resources}
+</div></section>
+
+<section class="band lint"><div class="in">
+<h2>[[Catch broken styles before you upload them||Encuentra los estilos rotos antes de subirlos]]</h2>
+<p>[[<code>geoform lint-sld</code> checks SLD files offline and points to the file, the line and the likely fix. It can annotate pull requests with <code>--format github</code>, and the Terraform provider runs the same checks on <code>geoserver_style</code>.||<code>geoform lint-sld</code> revisa los SLD sin conexión e indica el fichero, la línea y la corrección probable. Puede anotar pull requests con <code>--format github</code>, y el provider de Terraform hace las mismas comprobaciones en <code>geoserver_style</code>.]]</p>
+{lint.term}
+<div class="facts">
+<div><h3>[[Secrets stay out of files||Los secretos, fuera de los ficheros]]</h3><p>[[The YAML holds only the name of an environment variable. In Terraform, passwords are sensitive attributes, hidden in plans, though Terraform still keeps them in its state.||El YAML solo guarda el nombre de una variable de entorno. En Terraform las contraseñas son atributos sensibles, ocultos en los planes, aunque Terraform las conserva en su estado.]]</p></div>
+<div><h3>[[Deleting is opt-in||Borrar es opcional]]</h3><p>[[The CLI deletes nothing unless you pass <code>--prune</code>. Even then it stays within the workspaces in your file, and never deletes a workspace.||La CLI no borra nada si no pasas <code>--prune</code>. Incluso entonces se limita a los workspaces de tu fichero, y nunca borra un workspace.]]</p></div>
+<div><h3>[[Tested on real servers||Probado en servidores reales]]</h3><p>[[CI runs the acceptance tests against GeoServer 2.28.5, 2.25.4 and 2.24.4.||La CI ejecuta los tests de aceptación contra GeoServer 2.28.5, 2.25.4 y 2.24.4.]]</p></div>
+</div>
+</div></section>
+
+<section class="band start" id="start"><div class="in">
+<h2>[[Get started||Empezar]]</h2>
+<p>[[The first version, 0.1.0, is on its way to the Terraform Registry. Until it is there, build geoform from source.||La primera versión, la 0.1.0, está en camino al Terraform Registry. Hasta que llegue, compila geoform desde el código.]]</p>
+<div class="two">
+<div><h3>[[Build from source||Compilar desde el código]]</h3><p>[[Needs Go. To use the local provider, add the <a href="{repo}#development">development override</a> to your Terraform configuration.||Necesita Go. Para usar el provider local, añade el <a href="{repo}#development">override de desarrollo</a> a tu configuración de Terraform.]]</p>{source.sh}</div>
+<div><h3>[[Declare the provider||Declarar el provider]]</h3><p>[[This is the address it will have in the Registry. Connection details can come from the environment.||Esta es la dirección que tendrá en el Registry. Los datos de conexión pueden venir del entorno.]]</p>{provider.tf}</div>
+</div>
+<div class="act"><a href="{repo}#readme">[[Read the documentation||Leer la documentación]]</a><a href="{repo}/tree/main/examples">[[Browse the examples||Ver los ejemplos]]</a></div>
+</div></section>
+</main>
+<footer><div class="in">
+<a href="{repo}">GitHub</a><a href="{repo}/issues">[[Report an issue||Informar de un problema]]</a><a href="{repo}/blob/main/LICENSE">[[Apache 2.0 license||Licencia Apache 2.0]]</a>
+<p>[[geoform is an independent project. It is not affiliated with or endorsed by GeoServer, OSGeo or HashiCorp. Terraform is a trademark of HashiCorp.||geoform es un proyecto independiente, sin afiliación ni respaldo de GeoServer, OSGeo o HashiCorp. Terraform es una marca de HashiCorp.]]</p>
+</div></footer>
+</body>
+</html>
