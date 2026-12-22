@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 REPO = "https://github.com/geoform-io/terraform-provider-geoserver"
+REGISTRY = "https://registry.terraform.io/providers/geoform-io/geoserver/latest"
 
 # (group, resources in Terraform and the CLI, resources only in Terraform)
 RESOURCES = [
@@ -60,7 +61,7 @@ def main():
     page = page.replace("{resources}", resources())
     for f in (ROOT / "src/snippets").iterdir():
         page = page.replace("{" + f.name + "}", highlight(f))
-    page = page.replace("{repo}", REPO)
+    page = page.replace("{repo}", REPO).replace("{registry}", REGISTRY)
     for i, (target, root) in enumerate([("index.html", ""), ("es/index.html", "../")]):
         text = re.sub(r"\[\[(.*?)\|\|(.*?)\]\]", lambda m: m.group(i + 1), page, flags=re.S)
         out = ROOT / target

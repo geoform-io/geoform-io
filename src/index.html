@@ -82,12 +82,12 @@
 
 <section class="band start" id="start"><div class="in">
 <h2>[[Get started||Empezar]]</h2>
-<p>[[The first version, 0.1.0, is on its way to the Terraform Registry. Until it is there, build geoform from source.||La primera versión, la 0.1.0, está en camino al Terraform Registry. Hasta que llegue, compila geoform desde el código.]]</p>
+<p>[[The provider is on the <a href="{registry}">Terraform Registry</a>, and the CLI is a single binary for Linux, macOS and Windows.||El provider está en el <a href="{registry}">Terraform Registry</a> y la CLI es un solo binario para Linux, macOS y Windows.]]</p>
 <div class="two">
-<div><h3>[[Build from source||Compilar desde el código]]</h3><p>[[Needs Go. To use the local provider, add the <a href="{repo}#development">development override</a> to your Terraform configuration.||Necesita Go. Para usar el provider local, añade el <a href="{repo}#development">override de desarrollo</a> a tu configuración de Terraform.]]</p>{source.sh}</div>
-<div><h3>[[Declare the provider||Declarar el provider]]</h3><p>[[This is the address it will have in the Registry. Connection details can come from the environment.||Esta es la dirección que tendrá en el Registry. Los datos de conexión pueden venir del entorno.]]</p>{provider.tf}</div>
+<div><h3>[[Terraform provider||Provider de Terraform]]</h3><p>[[Add this to your configuration and run <code>terraform init</code>. Connection details can come from the environment.||Añade esto a tu configuración y ejecuta <code>terraform init</code>. Los datos de conexión pueden venir del entorno.]]</p>{provider.tf}</div>
+<div><h3>[[<code>geoform</code> CLI||CLI <code>geoform</code>]]</h3><p>[[Download it and import your server, with the same environment variables. Other systems are on the <a href="{repo}/releases/tag/v0.1.2">release page</a>, in the files named <code>geoform-cli</code>.||Descárgala e importa tu servidor, con las mismas variables de entorno. Los demás sistemas están en la <a href="{repo}/releases/tag/v0.1.2">página de la versión</a>, en los ficheros <code>geoform-cli</code>.]]</p>{cli.sh}</div>
 </div>
-<div class="act"><a href="{repo}#readme">[[Read the documentation||Leer la documentación]]</a><a href="{repo}/tree/main/examples">[[Browse the examples||Ver los ejemplos]]</a></div>
+<div class="act"><a href="{registry}">[[Open in the Registry||Abrir en el Registry]]</a><a href="{repo}/tree/main/examples">[[Browse the examples||Ver los ejemplos]]</a></div>
 </div></section>
 </main>
 <footer><div class="in">

@@ -34,6 +34,7 @@ nav a:not(.logo){text-decoration:none;padding:10px 0}nav a:not(.logo):hover{text
 .steps{display:grid;gap:44px;margin-top:48px}
 .step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px 48px;align-items:start}
 .step p{font-size:1rem}
+pre,code{font-variant-ligatures:none}
 pre{margin:0;overflow-x:auto;background:var(--deep);color:#dbe7ec;border-radius:10px;padding:20px 22px;font:14px/1.7 "JetBrains Mono",ui-monospace,monospace;tab-size:2}
 code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
 pre code{font-size:1em;overflow-wrap:normal}

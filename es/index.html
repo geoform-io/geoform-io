@@ -164,16 +164,13 @@ Apply completado: 1 cambio(s).</code></pre></div>
 
 <section class="band start" id="start"><div class="in">
 <h2>Empezar</h2>
-<p>La primera versión, la 0.1.0, está en camino al Terraform Registry. Hasta que llegue, compila geoform desde el código.</p>
+<p>El provider está en el <a href="https://registry.terraform.io/providers/geoform-io/geoserver/latest">Terraform Registry</a> y la CLI es un solo binario para Linux, macOS y Windows.</p>
 <div class="two">
-<div><h3>Compilar desde el código</h3><p>Necesita Go. Para usar el provider local, añade el <a href="https://github.com/geoform-io/terraform-provider-geoserver#development">override de desarrollo</a> a tu configuración de Terraform.</p><pre tabindex="0"><code>git clone https://github.com/geoform-io/terraform-provider-geoserver
-cd terraform-provider-geoserver
-make build-cli   <span class="c"># the geoform CLI</span>
-make install     <span class="c"># the Terraform provider</span></code></pre></div>
-<div><h3>Declarar el provider</h3><p>Esta es la dirección que tendrá en el Registry. Los datos de conexión pueden venir del entorno.</p><pre tabindex="0"><code><span class="k">terraform</span> {
+<div><h3>Provider de Terraform</h3><p>Añade esto a tu configuración y ejecuta <code>terraform init</code>. Los datos de conexión pueden venir del entorno.</p><pre tabindex="0"><code><span class="k">terraform</span> {
   <span class="k">required_providers</span> {
     <span class="k">geoserver</span> = {
-      <span class="k">source</span> = <span class="s">"geoform-io/geoserver"</span>
+      <span class="k">source</span>  = <span class="s">"geoform-io/geoserver"</span>
+      <span class="k">version</span> = <span class="s">"~&gt; 0.1.2"</span>
     }
   }
 }
@@ -181,8 +178,12 @@ make install     <span class="c"># the Terraform provider</span></code></pre></d
 <span class="c"># Credentials: GEOSERVER_URL, GEOSERVER_USERNAME</span>
 <span class="c"># and GEOSERVER_PASSWORD</span>
 <span class="k">provider</span> <span class="s">"geoserver"</span> {}</code></pre></div>
+<div><h3>CLI <code>geoform</code></h3><p>Descárgala e importa tu servidor, con las mismas variables de entorno. Los demás sistemas están en la <a href="https://github.com/geoform-io/terraform-provider-geoserver/releases/tag/v0.1.2">página de la versión</a>, en los ficheros <code>geoform-cli</code>.</p><pre tabindex="0"><code><span class="c"># Linux, amd64</span>
+curl -LO https://github.com/geoform-io/terraform-provider-geoserver/releases/download/v0.1.2/geoform-cli_0.1.2_linux-amd64.tar.gz
+tar xzf geoform-cli_0.1.2_linux-amd64.tar.gz
+./geoform import --output geoform.yaml</code></pre></div>
 </div>
-<div class="act"><a href="https://github.com/geoform-io/terraform-provider-geoserver#readme">Leer la documentación</a><a href="https://github.com/geoform-io/terraform-provider-geoserver/tree/main/examples">Ver los ejemplos</a></div>
+<div class="act"><a href="https://registry.terraform.io/providers/geoform-io/geoserver/latest">Abrir en el Registry</a><a href="https://github.com/geoform-io/terraform-provider-geoserver/tree/main/examples">Ver los ejemplos</a></div>
 </div></section>
 </main>
 <footer><div class="in">

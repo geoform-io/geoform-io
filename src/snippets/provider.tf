@@ -1,7 +1,8 @@
 terraform {
   required_providers {
     geoserver = {
-      source = "geoform-io/geoserver"
+      source  = "geoform-io/geoserver"
+      version = "~> 0.1.2"
     }
   }
 }
