@@ -15,9 +15,10 @@ REGISTRY = "https://registry.terraform.io/providers/geoform-io/geoserver/latest"
 # (group, resources in Terraform and the CLI, resources only in Terraform)
 RESOURCES = [
     ("[[Workspaces and vector data||Workspaces y datos vectoriales]]",
-     ["workspace", "postgis_datastore", "geopackage_datastore", "shapefile_datastore", "featuretype"], ["sql_view"]),
-    ("[[Raster data||Datos ráster]]", ["geotiff_coveragestore", "coverage"], []),
-    ("[[Remote WMS||WMS remotos]]", [], ["wms_store", "wms_layer"]),
+     ["workspace", "postgis_datastore", "geopackage_datastore", "shapefile_datastore",
+      "shapefile_directory_datastore", "featuretype"], ["postgis_jndi_datastore", "sql_view"]),
+    ("[[Raster data||Datos ráster]]", ["geotiff_coveragestore", "coverage"], ["imagemosaic_coveragestore"]),
+    ("[[Remote WMS and WFS||WMS y WFS remotos]]", [], ["wms_store", "wms_layer", "wfs_datastore"]),
     ("[[Styles and layer groups||Estilos y grupos de capas]]", ["style", "layer_group"], ["style_asset"]),
     ("[[Services and tile cache||Servicios y caché de teselas]]", [],
      ["wms_settings", "wfs_settings", "wcs_settings", "gwc_layer", "gwc_gridset"]),
